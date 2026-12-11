@@ -5,6 +5,7 @@ pub mod go;
 pub mod crates_io;
 pub mod packagist;
 pub mod rubygems;
+pub mod nuget;
 
 /// Every table in the top-level TOML array `key` (e.g. each `[[package]]`).
 pub fn toml_array(contents: &str, key: &str) -> Result<Vec<toml::Value>, String> {

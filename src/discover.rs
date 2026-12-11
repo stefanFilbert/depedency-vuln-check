@@ -30,6 +30,9 @@ fn parser_for(file_name: &str) -> Option<Parser> {
         "Cargo.lock" => crates_io::cargo_lock::parse,
         "composer.lock" => packagist::composer_lock::parse,
         "Gemfile.lock" | "gems.locked" => rubygems::gemfile_lock::parse,
+        "packages.lock.json" => nuget::packages_lock_json::parse,
+        "packages.config" => nuget::packages_config::parse,
+        n if n.ends_with(".deps.json") => nuget::deps_json::parse,
         _ => return None,
     })
 }
