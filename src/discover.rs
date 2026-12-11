@@ -29,6 +29,7 @@ fn parser_for(file_name: &str) -> Option<Parser> {
         "go.mod" => go::go_mod::parse,
         "Cargo.lock" => crates_io::cargo_lock::parse,
         "composer.lock" => packagist::composer_lock::parse,
+        "Gemfile.lock" | "gems.locked" => rubygems::gemfile_lock::parse,
         _ => return None,
     })
 }
