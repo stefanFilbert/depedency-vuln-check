@@ -1,0 +1,52 @@
+use crate::model::Package;
+use crate::parsers;
+use std::fs;
+use std::io;
+use std::path::{Path, PathBuf};
+
+pub type Parser = fn(&str) -> Result<Vec<Package>, String>;
+
+const SKIP_DIRS: &[&str] = &["node_modules", ".git", "target", "vendor"];
+
+/// Add new lockfile formats here.
+fn parser_for(file_name: &str) -> Option<Parser> {
+    use parsers::*;
+    Some(match file_name {
+        "package-lock.json" | "npm-shrinkwrap.json" => npm::package_lock::parse,
+        _ => return None,
+    })
+}
+
+/// Returns every known lockfile under `path` (or `path` itself if it is a lockfile).
+pub fn find(path: &Path) -> io::Result<Vec<(PathBuf, Parser)>> {
+    let mut found = Vec::new();
+    if path.is_file() {
+        if let Some(parser) = path.file_name().and_then(|n| n.to_str()).and_then(parser_for) {
+            found.push((path.to_path_buf(), parser));
+        }
+    } else {
+        walk(path, &mut found)?;
+    }
+    found.sort_by(|a, b| a.0.cmp(&b.0));
+    Ok(found)
+}
+
+fn walk(dir: &Path, found: &mut Vec<(PathBuf, Parser)>) -> io::Result<()> {
+    for entry in fs::read_dir(dir)? {
+        let entry = entry?;
+        let name = entry.file_name();
+        let name = name.to_str().unwrap_or_default();
+        // file_type() does not follow symlinks, so symlink loops can't recurse forever.
+        let file_type = entry.file_type()?;
+        if file_type.is_dir() {
+            if !SKIP_DIRS.contains(&name) {
+                walk(&entry.path(), found)?;
+            }
+        } else if file_type.is_file() {
+            if let Some(parser) = parser_for(name) {
+                found.push((entry.path(), parser));
+            }
+        }
+    }
+    Ok(())
+}
