@@ -27,6 +27,7 @@ fn parser_for(file_name: &str) -> Option<Parser> {
         "verification-metadata.xml" => maven::verification_metadata::parse,
         "pom.xml" => maven::pom_xml::parse,
         "go.mod" => go::go_mod::parse,
+        "Cargo.lock" => crates_io::cargo_lock::parse,
         _ => return None,
     })
 }
