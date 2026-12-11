@@ -26,6 +26,7 @@ fn parser_for(file_name: &str) -> Option<Parser> {
         "buildscript-gradle.lockfile" => maven::buildscript_gradle_lockfile::parse,
         "verification-metadata.xml" => maven::verification_metadata::parse,
         "pom.xml" => maven::pom_xml::parse,
+        "go.mod" => go::go_mod::parse,
         _ => return None,
     })
 }
