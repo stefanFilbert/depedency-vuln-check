@@ -35,6 +35,7 @@ fn parser_for(file_name: &str) -> Option<Parser> {
         n if n.ends_with(".deps.json") => nuget::deps_json::parse,
         "pubspec.lock" => pub_dev::pubspec_lock::parse,
         "package_config.json" => pub_dev::package_config_json::parse,
+        "mix.lock" => hex::mix_lock::parse,
         _ => return None,
     })
 }
