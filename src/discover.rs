@@ -22,6 +22,10 @@ fn parser_for(file_name: &str) -> Option<Parser> {
         "pdm.lock" => pypi::pdm_lock::parse,
         n if n.starts_with("pylock.") && n.ends_with(".toml") => pypi::pylock_toml::parse,
         n if n.starts_with("requirements") && n.ends_with(".txt") => pypi::requirements_txt::parse,
+        "gradle.lockfile" => maven::gradle_lockfile::parse,
+        "buildscript-gradle.lockfile" => maven::buildscript_gradle_lockfile::parse,
+        "verification-metadata.xml" => maven::verification_metadata::parse,
+        "pom.xml" => maven::pom_xml::parse,
         _ => return None,
     })
 }
