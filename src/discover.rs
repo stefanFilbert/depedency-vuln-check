@@ -39,6 +39,7 @@ fn parser_for(file_name: &str) -> Option<Parser> {
         "conan.lock" => conan::conan_lock::parse,
         "cabal.project.freeze" => hackage::cabal_freeze::parse,
         "stack.yaml.lock" => hackage::stack_yaml_lock::parse,
+        "renv.lock" => cran::renv_lock::parse,
         _ => return None,
     })
 }
