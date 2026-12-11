@@ -37,6 +37,8 @@ fn parser_for(file_name: &str) -> Option<Parser> {
         "package_config.json" => pub_dev::package_config_json::parse,
         "mix.lock" => hex::mix_lock::parse,
         "conan.lock" => conan::conan_lock::parse,
+        "cabal.project.freeze" => hackage::cabal_freeze::parse,
+        "stack.yaml.lock" => hackage::stack_yaml_lock::parse,
         _ => return None,
     })
 }
