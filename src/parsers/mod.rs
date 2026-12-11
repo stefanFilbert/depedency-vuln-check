@@ -3,6 +3,7 @@ pub mod pypi;
 pub mod maven;
 pub mod go;
 pub mod crates_io;
+pub mod packagist;
 
 /// Every table in the top-level TOML array `key` (e.g. each `[[package]]`).
 pub fn toml_array(contents: &str, key: &str) -> Result<Vec<toml::Value>, String> {

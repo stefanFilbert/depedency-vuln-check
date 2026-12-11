@@ -28,6 +28,7 @@ fn parser_for(file_name: &str) -> Option<Parser> {
         "pom.xml" => maven::pom_xml::parse,
         "go.mod" => go::go_mod::parse,
         "Cargo.lock" => crates_io::cargo_lock::parse,
+        "composer.lock" => packagist::composer_lock::parse,
         _ => return None,
     })
 }
