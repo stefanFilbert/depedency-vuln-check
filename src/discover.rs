@@ -16,6 +16,12 @@ fn parser_for(file_name: &str) -> Option<Parser> {
         "yarn.lock" => npm::yarn_lock::parse,
         "pnpm-lock.yaml" => npm::pnpm_lock::parse,
         "bun.lock" => npm::bun_lock::parse,
+        "Pipfile.lock" => pypi::pipfile_lock::parse,
+        "poetry.lock" => pypi::poetry_lock::parse,
+        "uv.lock" => pypi::uv_lock::parse,
+        "pdm.lock" => pypi::pdm_lock::parse,
+        n if n.starts_with("pylock.") && n.ends_with(".toml") => pypi::pylock_toml::parse,
+        n if n.starts_with("requirements") && n.ends_with(".txt") => pypi::requirements_txt::parse,
         _ => return None,
     })
 }
