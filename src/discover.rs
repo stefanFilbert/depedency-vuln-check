@@ -13,6 +13,9 @@ fn parser_for(file_name: &str) -> Option<Parser> {
     use parsers::*;
     Some(match file_name {
         "package-lock.json" | "npm-shrinkwrap.json" => npm::package_lock::parse,
+        "yarn.lock" => npm::yarn_lock::parse,
+        "pnpm-lock.yaml" => npm::pnpm_lock::parse,
+        "bun.lock" => npm::bun_lock::parse,
         _ => return None,
     })
 }
